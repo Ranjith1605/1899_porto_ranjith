@@ -47,10 +47,11 @@ const CommandPalette: React.FC = () => {
     { id: 'panel', group: 'Systems', label: 'Open ship systems panel', keywords: 'settings preferences', run: () => emit(EVENTS.openSettings) },
     { id: 'chat', group: 'Contact', label: 'Open CipherBot chat', keywords: 'book call appointment', run: () => emit(EVENTS.openComms) },
     { id: 'mail', group: 'Contact', label: `Email ${PROFILE.email}`, keywords: 'mail write', run: () => { window.location.href = `mailto:${PROFILE.email}`; } },
+    { id: 'copy-mail', group: 'Contact', label: 'Copy email address', hint: PROFILE.email, keywords: 'clipboard copy mail', run: () => { navigator.clipboard?.writeText(PROFILE.email).catch(() => {}); } },
     { id: 'tel', group: 'Contact', label: `Call ${PROFILE.phone}`, keywords: 'phone', run: () => { window.location.href = 'tel:+4915510174187'; } },
     { id: 'li', group: 'Contact', label: 'LinkedIn profile', run: () => openExternal(PROFILE.linkedin) },
     { id: 'gh', group: 'Contact', label: 'GitHub', keywords: 'code repositories', run: () => openExternal(PROFILE.github) },
-    { id: 'cp', group: 'Contact', label: 'CipherPolice website', keywords: 'security project', run: () => openExternal(PROFILE.cipherpolice) },
+    { id: 'cp', group: 'Contact', label: 'CipherPolis (cipherpolis.world)', keywords: 'cipherpolice security mcp project', run: () => openExternal(PROFILE.cipherpolis) },
     { id: 'lt', group: 'Contact', label: 'Linktree', run: () => openExternal(PROFILE.linktree) },
   ], [settings, set]);
 

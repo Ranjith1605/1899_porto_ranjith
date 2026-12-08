@@ -175,3 +175,61 @@ html.custom-cursor textarea { cursor: text !important; }
   opacity: 0; transition: opacity 0.3s;
 }
 .rr-spotlight:hover::after { opacity: 1; }
+
+/* ── Native <details> transcript disclosure (find-in-page safe) ── */
+.rr-details > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.rr-details > summary::-webkit-details-marker { display: none; }
+.rr-details > summary::before {
+  content: '';
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  flex-shrink: 0;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+}
+.rr-details[open] > summary::before {
+  transform: rotate(45deg);
+}
+.rr-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.rr-details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rr-details > summary::before {
+    transition: transform 0.2s ease;
+  }
+  .rr-details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete;
+  }
+}
+
+/* ── Copy button status bubble (opacity-only so live region announces) ── */
+.rr-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.rr-copy-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.rr-copy-tip[data-visible="true"] {
+  opacity: 1;
+}

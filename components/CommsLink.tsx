@@ -16,7 +16,7 @@ interface BookingData {
 const CommsLink: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: "CipherBot Interface Online. Welcome! I can assist you with **Booking a Consultation Call**, exploring **PROJKT 360 DEGREE / CipherPolice**, or providing **Verified Contact Info** for Ranjith Ramadass.", timestamp: Date.now() }
+    { role: 'model', text: "CipherBot Interface Online. Welcome! I can assist you with **Booking a Call**, exploring **CipherPolis & GodMode-MCP**, reviewing Ranjith's **Impact MBA Graduation (Dec 2026)**, or retrieving **Verified Contact Info**.", timestamp: Date.now() }
   ]);
   const [input, setInput] = useState('');
   const [isThinking, setIsThinking] = useState(false);
@@ -73,15 +73,15 @@ const CommsLink: React.FC = () => {
           setChatState('BOOKING_DATE');
           addMessage('model', "Initiating Discovery Call / Consultation Booking Protocol.\n\nPlease enter your preferred **Date** (e.g., 'Tomorrow', 'Next Monday', or 'Oct 25').");
         } else if (lowerInput.includes('contact') || lowerInput.includes('reach') || lowerInput.includes('email') || lowerInput.includes('phone') || lowerInput.includes('info')) {
-          addMessage('model', "Accessing Verified Contact Dossier...\n\n- **Name**: Ranjith Ramadass\n- **Role**: AI Alchemist · Superintelligence Architect\n- **Location**: Hannover, Germany\n- **Email**: `ranjithrv1605@gmail.com`\n- **Phone**: `+49 1551 0174187`\n- **LinkedIn**: [linkedin.com/in/ranjith-ramadass-1591a819a](https://www.linkedin.com/in/ranjith-ramadass-1591a819a)\n- **GitHub**: [github.com/Ranjith1605](https://github.com/Ranjith1605)\n- **Platforms**: [cipherpolice.com](https://cipherpolice.com) · [cipherpolice.de](https://cipherpolice.de)\n\nHow else can I assist your integration needs?");
-        } else if (lowerInput.includes('cipher') || lowerInput.includes('security')) {
-          addMessage('model', "🛡️ **CipherPolice** is Ranjith's self-developed privacy-first security project.\n\n- Chrome MV3 extension with an LLM leak guard\n- AES-256 vault and header scanner with SSRF protection\n- MCP server and RAG on the EU AI Act\n- Live at: [cipherpolice.com](https://cipherpolice.com) & [cipherpolice.de](https://cipherpolice.de)");
-        } else if (lowerInput.includes('360') || lowerInput.includes('projkt')) {
-          addMessage('model', "⚡ **PROJKT 360 DEGREE** is Ranjith's research-to-content engine.\n\n- Turns thesis research on human-centred AI adoption into videos and posts\n- Aligned with the EU AI Act");
+          addMessage('model', "Accessing Verified Contact Dossier...\n\n- **Name**: Ranjith Ramadass (M.B.A. / B.Eng.)\n- **Role**: Superintelligence Architect & AI Developer\n- **Location**: Düsseldorf, Germany (Hybrid / Remote / Nationwide)\n- **Availability**: Immediately available · Full-time (no notice period)\n- **Email**: `ranjithrv1605@gmail.com`\n- **Phone**: `+49 1551 0174187`\n- **LinkedIn**: [linkedin.com/in/ranjith-ramadass-1591a819a](https://www.linkedin.com/in/ranjith-ramadass-1591a819a)\n- **GitHub**: [github.com/Ranjith1605](https://github.com/Ranjith1605)\n- **Platform**: [cipherpolis.world](https://cipherpolis.world)\n\nHow else can I assist?");
+        } else if (lowerInput.includes('cipher') || lowerInput.includes('security') || lowerInput.includes('mcp')) {
+          addMessage('model', "🛡️ **CipherPolis & GodMode-MCP** is Ranjith's flagship zero-trust AI security & orchestration platform.\n\n- Trilingual (DE/EN/TA) full-stack app (React 18, TypeScript, Supabase RLS, Deno Edge Functions)\n- GodMode-MCP orchestration OS + EU AI Act / GDPR RAG pipelines\n- Chrome/Safari MV3 extension (phishing heuristics, LLM leak guard, AES-256-GCM vault, SSRF defense)\n- Backed by 1,288 automated tests across 90 Vitest suites\n- Live at: [cipherpolis.world](https://cipherpolis.world)");
+        } else if (lowerInput.includes('mba') || lowerInput.includes('graduat') || lowerInput.includes('thesis') || lowerInput.includes('degree') || lowerInput.includes('360') || lowerInput.includes('projkt')) {
+          addMessage('model', "🎓 **Impact MBA Graduated (2 Dec 2026)** — Tomorrow University of Applied Sciences\n\n- **Final Grade**: 1.9 (Good) · 90/90 ECTS (300 ECTS total with B.Eng.)\n- **Top Modules (1.0 Mastery)**: Cybersecurity, Building an Impactful Tech Product, Data-Led Decision Making, Build Your Dream Team\n- **Master's Thesis**: *Operationalising the EU AI Act: A Six-Module Playbook for Human-Centred AI Adoption*");
         } else if (lowerInput.includes('hello') || lowerInput.includes('hi')) {
-          addMessage('model', "Greetings. I am CipherBot, Ranjith's AI Interface. I can help you **Book a Discovery Call**, explore **CipherPolice / PROJKT 360 DEGREE**, or fetch **Direct Contact Info**.");
+          addMessage('model', "Greetings. I am CipherBot, Ranjith's AI Interface. I can help you **Book a Discovery Call**, explore **CipherPolis & GodMode-MCP**, check his **Impact MBA & Thesis**, or fetch **Direct Contact Info**.");
         } else {
-          addMessage('model', "Command received. Please choose an action:\n- **Book Discovery Call**\n- **Contact Info**\n- **About CipherPolice**\n- **About PROJKT 360 DEGREE**");
+          addMessage('model', "Command received. Please choose an action:\n- **Book Discovery Call**\n- **Contact Info**\n- **About CipherPolis**\n- **Impact MBA & Thesis**");
         }
         break;
 
@@ -196,11 +196,11 @@ const CommsLink: React.FC = () => {
                 <button type="button" onClick={() => send('Contact Info')} className="flex items-center gap-1 px-3 py-1 bg-gray-900 border border-gray-700 rounded text-xs text-neon-amber hover:bg-gray-800 whitespace-nowrap">
                   <Mail size={12} /> Contact
                 </button>
-                <button type="button" onClick={() => send('About CipherPolice')} className="flex items-center gap-1 px-3 py-1 bg-gray-900 border border-gray-700 rounded text-xs text-hud-green hover:bg-gray-800 whitespace-nowrap">
-                  🛡️ CipherPolice
+                <button type="button" onClick={() => send('About CipherPolis')} className="flex items-center gap-1 px-3 py-1 bg-gray-900 border border-gray-700 rounded text-xs text-hud-green hover:bg-gray-800 whitespace-nowrap">
+                  🛡️ CipherPolis
                 </button>
-                <button type="button" onClick={() => send('About PROJKT 360 DEGREE')} className="flex items-center gap-1 px-3 py-1 bg-gray-900 border border-gray-700 rounded text-xs text-neon-cyan hover:bg-gray-800 whitespace-nowrap">
-                  ⚡ 360° AI
+                <button type="button" onClick={() => send('Impact MBA & Thesis')} className="flex items-center gap-1 px-3 py-1 bg-gray-900 border border-gray-700 rounded text-xs text-neon-cyan hover:bg-gray-800 whitespace-nowrap">
+                  🎓 MBA &amp; Thesis
                 </button>
               </div>
             )}

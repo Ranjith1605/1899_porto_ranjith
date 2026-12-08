@@ -43,7 +43,7 @@ const CurrentCoordinates: React.FC = () => {
           <h2 className="text-4xl sm:text-5xl font-bold text-white">
             Current <span className="hologram-text text-neon-cyan">Coordinates</span>
           </h2>
-          <p className="text-gray-500 mt-4 font-mono text-sm">[ 3 ACTIVE MISSIONS — ALL SYSTEMS NOMINAL ]</p>
+          <p className="text-gray-500 mt-4 font-mono text-sm">[ DÜSSELDORF · M.B.A. AWARDED · AVAILABLE FOR FULL-TIME DEPLOYMENT ]</p>
         </motion.div>
 
         {/* Coordinate Cards */}
@@ -82,7 +82,7 @@ const CurrentCoordinates: React.FC = () => {
                       style={{ background: colors.dot, boxShadow: `0 0 6px ${colors.glow}` }}
                     />
                     <span className="font-mono text-xs tracking-widest uppercase" style={{ color: colors.text }}>
-                      ACTIVE
+                      {coord.statusLabel || 'ACTIVE'}
                     </span>
                   </div>
                 </div>

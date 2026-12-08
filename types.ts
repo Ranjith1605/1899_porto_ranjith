@@ -30,13 +30,25 @@ export interface Project {
   github?: string;
 }
 
+export interface AcademicHighlight {
+  module: string;
+  grade: string;
+  credits: string;
+}
+
 export interface Education {
   period: string;
   degree: string;
   institution: string;
   focus?: string;
   isCurrent?: boolean;
+  isGraduated?: boolean;
   badge?: string;
+  awardedDate?: string;
+  grade?: string;
+  ects?: string;
+  thesisTitle?: string;
+  highlights?: AcademicHighlight[];
 }
 
 export interface CurrentStatus {
@@ -45,6 +57,7 @@ export interface CurrentStatus {
   detail: string;
   icon: string;
   color: 'cyan' | 'amber' | 'green';
+  statusLabel?: string;
   link?: string;
   linkText?: string;
 }

@@ -4,11 +4,11 @@ import { PROFILE } from '../constants';
 import { EVENTS, emit, useMediaQuery, warpTo } from '../context/Settings';
 
 const ROLES = [
-  'AI Alchemist',
-  'Superintelligence Architect',
-  'AI Agents & Automation',
-  'AI Security · Founder of CipherPolice',
-  'Human-Centred AI · EU AI Act',
+  'Superintelligence Architect (M.B.A. / B.Eng.)',
+  'AI Alchemist · Multi-Agent & MCP Systems',
+  'Lead Architect · CipherPolis & GodMode-MCP',
+  'Full-Stack AI · Python/FastAPI & TypeScript',
+  'EU AI Act Governance & Privacy-by-Design',
 ];
 
 const TypingText: React.FC<{ texts: string[] }> = ({ texts }) => {
@@ -75,8 +75,12 @@ const Hero: React.FC = () => {
           className="relative"
         >
           {/* System tag */}
-          <motion.div variants={fadeUp} className="mb-6">
-            <span className="section-tag">Captain's Bridge // Initializing...</span>
+          <motion.div variants={fadeUp} className="mb-6 flex flex-wrap items-center justify-center gap-3">
+            <span className="section-tag">Captain's Bridge // M.B.A. Awarded · Dec 2026</span>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-2.5 py-0.5 rounded-full border border-hud-green/40 bg-hud-green/10 text-hud-green">
+              <span className="w-1.5 h-1.5 rounded-full bg-hud-green animate-pulse" aria-hidden />
+              Available Immediately · Full-Time
+            </span>
           </motion.div>
 
           {/* Profile Image with HUD frame */}
@@ -131,16 +135,16 @@ const Hero: React.FC = () => {
           {/* Quick Badges */}
           <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-3xl mx-auto">
             <span className="font-mono text-xs px-3 py-1 rounded-full border border-neon-cyan/30 bg-neon-cyan/5 text-neon-cyan flex items-center gap-1.5">
-              <span>📍</span> Hannover, Germany
+              <span>📍</span> Düsseldorf, Germany
             </span>
-            <span className="font-mono text-xs px-3 py-1 rounded-full border border-hud-green/30 bg-hud-green/5 text-hud-green flex items-center gap-1.5">
-              <span>🛡️</span> AI Security · EU AI Act
+            <span className="font-mono text-xs px-3 py-1 rounded-full border border-hud-green/40 bg-hud-green/10 text-hud-green flex items-center gap-1.5">
+              <span>🎓</span> Impact MBA · Graduated Dec 2026 (1.9)
             </span>
             <span className="font-mono text-xs px-3 py-1 rounded-full border border-neon-amber/30 bg-neon-amber/5 text-neon-amber flex items-center gap-1.5">
-              <span>⚡</span> LLM Agents · MCP · RAG
+              <span>⚡</span> MCP · Multi-Agent &amp; RAG
             </span>
             <span className="font-mono text-xs px-3 py-1 rounded-full border border-white/20 bg-white/5 text-gray-300 flex items-center gap-1.5">
-              <span>🎓</span> Impact MBA (2026)
+              <span>🛡️</span> CipherPolis · EU AI Act &amp; GDPR
             </span>
           </motion.div>
 

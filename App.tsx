@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
+import { Check, Copy } from 'lucide-react';
+import { PROFILE } from './constants';
 
 // Scroll-aware App with cinematic space portfolio
 import SpaceBackground from './components/StarfieldBackground';
@@ -32,31 +34,104 @@ const SectionDivider: React.FC = () => (
   </div>
 );
 
+function legacyCopy(text: string): boolean {
+  const previousFocus = document.activeElement as HTMLElement | null;
+  const field = Object.assign(document.createElement('textarea'), { value: text });
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+const CopyEmailButton: React.FC = () => {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [liveText, setLiveText] = useState('');
+  const timerRef = useRef<number | null>(null);
+  const lastMsgRef = useRef('');
+
+  useEffect(() => () => { if (timerRef.current) window.clearTimeout(timerRef.current); }, []);
+
+  const announce = (ok: boolean) => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    let msg = ok ? 'Copied' : 'Copy failed';
+    if (msg === lastMsgRef.current) msg += '\u00A0';
+    lastMsgRef.current = msg;
+    setStatus(ok ? 'copied' : 'failed');
+    setLiveText('');
+    requestAnimationFrame(() => setLiveText(msg));
+    timerRef.current = window.setTimeout(() => {
+      setStatus('idle');
+      setLiveText('');
+    }, 2000);
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      announce(true);
+    } catch {
+      announce(legacyCopy(PROFILE.email));
+    }
+  };
+
+  return (
+    <span className="rr-copy-wrap">
+      <button
+        type="button"
+        onClick={handleCopy}
+        data-cursor="COPY"
+        className="font-mono text-sm px-4 py-3 min-w-[44px] min-h-[44px] inline-flex items-center gap-2 transition-all duration-300 rounded-sm"
+        style={{
+          background: status === 'copied' ? 'rgba(57,255,20,0.12)' : 'rgba(0,243,255,0.06)',
+          border: `1px solid ${status === 'copied' ? 'rgba(57,255,20,0.45)' : 'rgba(0,243,255,0.25)'}`,
+          color: status === 'copied' ? '#39FF14' : '#00f3ff',
+        }}
+      >
+        {status === 'copied' ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
+        <span>Copy Email</span>
+      </button>
+      <span
+        role="status"
+        data-visible={status !== 'idle'}
+        className="rr-copy-tip font-mono text-[11px] px-2.5 py-1 rounded-sm border border-neon-cyan/40 bg-[#03060c]/95 text-neon-cyan shadow-[0_0_12px_rgba(0,243,255,0.25)]"
+      >
+        {liveText}
+      </span>
+    </span>
+  );
+};
+
 const Footer: React.FC = () => (
   <footer className="relative py-12 px-6 border-t" style={{ borderColor: 'rgba(0,243,255,0.08)', zIndex: 10 }}>
     <div className="max-w-6xl mx-auto flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 text-center sm:text-left">
       <p className="font-mono text-xs text-gray-400">
-        &copy; {new Date().getFullYear()} Ranjith Ramadass — AI Alchemist · Hannover, Germany
+        &copy; {new Date().getFullYear()} Ranjith Ramadass (M.B.A. / B.Eng.) — Superintelligence Architect · Düsseldorf, Germany
       </p>
       {/* flex-wrap: without it this row was 22px wider than a 375px phone, which
           widened the whole page and pushed the navbar's right edge off-screen. */}
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <a href="https://github.com/Ranjith1605" target="_blank" rel="noopener noreferrer"
+        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer"
           className="font-mono text-xs text-gray-500 hover:text-neon-cyan transition-colors tracking-widest">
           GITHUB
         </a>
         <span className="text-gray-700">·</span>
-        <a href="https://www.linkedin.com/in/ranjith-ramadass-1591a819a" target="_blank" rel="noopener noreferrer"
+        <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer"
           className="font-mono text-xs text-gray-500 hover:text-neon-amber transition-colors tracking-widest">
           LINKEDIN
         </a>
         <span className="text-gray-700">·</span>
-        <a href="https://cipherpolice.com" target="_blank" rel="noopener noreferrer"
+        <a href={PROFILE.cipherpolis} target="_blank" rel="noopener noreferrer"
           className="font-mono text-xs text-gray-500 hover:text-hud-green transition-colors tracking-widest">
-          CIPHERPOLICE
+          CIPHERPOLIS
         </a>
         <span className="text-gray-700">·</span>
-        <a href="mailto:ranjithrv1605@gmail.com"
+        <a href={`mailto:${PROFILE.email}`}
           className="font-mono text-xs text-gray-500 hover:text-neon-cyan transition-colors tracking-widest">
           EMAIL
         </a>
@@ -116,22 +191,22 @@ const Shell: React.FC = () => {
                   "Orchestrating autonomous AI agents, privacy-first cybersecurity, and compliant enterprise integrations into a unified 360° intelligence starship."
                 </p>
                 <div className="space-y-4">
-                  <div className="glass-card p-6 border-l-4 border-neon-cyan/50 bg-neon-cyan/5">
-                    <h3 className="text-neon-cyan font-bold mb-2">Flagship 01: PROJKT 360 DEGREE</h3>
-                    <p className="text-sm text-gray-400 leading-relaxed mb-3">
-                      A research-to-content engine that turns my thesis work on human-centred, EU AI Act-aligned AI adoption into videos and posts.
+                  <div className="glass-card p-6 border-l-4 border-hud-green/50 bg-hud-green/5">
+                    <h3 className="text-hud-green font-bold mb-2">Flagship 01: CipherPolis &amp; GodMode-MCP</h3>
+                    <p className="text-sm text-gray-400 leading-relaxed">
+                      Zero-trust trilingual (DE/EN/TA) AI security &amp; automation platform with GodMode-MCP orchestration OS, Chrome/Safari MV3 extension (LLM leak guard, AES-256-GCM vault, SSRF defense), and 1,288 Vitest tests.
+                      <br /><br />
+                      <span className="flex flex-wrap gap-4 font-mono text-xs">
+                        <a href={PROFILE.cipherpolis} target="_blank" rel="noopener noreferrer" className="text-neon-cyan hover:underline transition-colors">→ cipherpolis.world</a>
+                        <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">→ github.com/Ranjith1605</a>
+                      </span>
                     </p>
                   </div>
 
-                  <div className="glass-card p-6 border-l-4 border-hud-green/50 bg-hud-green/5">
-                    <h3 className="text-hud-green font-bold mb-2">Flagship 02: CipherPolice</h3>
+                  <div className="glass-card p-6 border-l-4 border-neon-cyan/50 bg-neon-cyan/5">
+                    <h3 className="text-neon-cyan font-bold mb-2">Flagship 02: EU AI Act Playbook &amp; PROJKT 360°</h3>
                     <p className="text-sm text-gray-400 leading-relaxed">
-                      Privacy-first security: a Chrome MV3 extension, an LLM leak guard, an AES-256 vault and a header scanner with SSRF protection.
-                      <br /><br />
-                      <span className="flex flex-wrap gap-4 font-mono text-xs">
-                        <a href="https://cipherpolice.com" target="_blank" rel="noopener noreferrer" className="text-neon-cyan hover:underline transition-colors">→ cipherpolice.com</a>
-                        <a href="https://cipherpolice.de" target="_blank" rel="noopener noreferrer" className="text-neon-cyan hover:underline transition-colors">→ cipherpolice.de</a>
-                      </span>
+                      Built on my completed Impact MBA thesis (&ldquo;Operationalising the EU AI Act: A Six-Module Playbook for Human-Centred AI Adoption&rdquo;), translating risk classification, HITL controls, and compliance KPIs into deployable enterprise systems.
                     </p>
                   </div>
                 </div>
@@ -156,8 +231,8 @@ const Shell: React.FC = () => {
                 {/* Coordinates overlay — on a dark plate so it reads over the bright image */}
                 <div className="absolute bottom-3 right-3 sm:bottom-6 sm:right-6 font-mono text-[9px] sm:text-[10px] text-neon-cyan/80 tracking-tighter text-right bg-black/60 backdrop-blur-sm px-2 py-1 rounded-sm">
                   SECTOR: 1899-ODYSSEY<br />
-                  COORDINATES: 52.3702° N, 9.7332° E (Hannover)<br />
-                  STATUS: ENTERPRISE AI SHIP OPERATIONAL
+                  COORDINATES: 51.2277° N, 6.7735° E (Düsseldorf)<br />
+                  STATUS: IMPACT MBA AWARDED · READY FOR DEPLOYMENT
                 </div>
               </motion.div>
             </div>
@@ -170,10 +245,10 @@ const Shell: React.FC = () => {
         <section id="comms" className="py-16 px-6 text-center" style={{ zIndex: 10 }}>
           <span className="section-tag block mb-4">Hail Communication // Open Channel</span>
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-            Connect & <span className="hologram-text text-neon-cyan">Collaborate</span>
+            Connect &amp; <span className="hologram-text text-neon-cyan">Collaborate</span>
           </h2>
-          <p className="text-gray-400 mb-2 font-mono text-sm max-w-xl mx-auto">
-            Open to AI development roles and projects: LLM agents, automation, AI security and EU AI Act work.
+          <p className="text-gray-400 mb-2 font-mono text-sm max-w-2xl mx-auto">
+            Impact MBA Graduate (Dec 2026) · Available immediately for full-time AI Engineering, Multi-Agent (MCP), and AI Security roles across Germany (Hybrid / Remote).
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8">
             <button
@@ -187,23 +262,24 @@ const Shell: React.FC = () => {
             >
               🤖 Book a call with CipherBot
             </button>
-            <a href="mailto:ranjithrv1605@gmail.com"
+            <a href={`mailto:${PROFILE.email}`}
               className="font-mono text-sm px-6 py-3 transition-all duration-300 rounded-sm"
               style={{ background: 'rgba(0,243,255,0.06)', border: '1px solid rgba(0,243,255,0.25)', color: '#00f3ff' }}
               onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 0 20px rgba(0,243,255,0.2)')}
               onMouseLeave={e => (e.currentTarget.style.boxShadow = 'none')}
             >
-              📧 ranjithrv1605@gmail.com
+              📧 {PROFILE.email}
             </a>
+            <CopyEmailButton />
             <a href="tel:+4915510174187"
               className="font-mono text-sm px-6 py-3 transition-all duration-300 rounded-sm"
               style={{ background: 'rgba(57,255,20,0.06)', border: '1px solid rgba(57,255,20,0.25)', color: '#39FF14' }}
               onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 0 20px rgba(57,255,20,0.2)')}
               onMouseLeave={e => (e.currentTarget.style.boxShadow = 'none')}
             >
-              📱 +49 1551 0174187
+              📱 {PROFILE.phone}
             </a>
-            <a href="https://www.linkedin.com/in/ranjith-ramadass-1591a819a" target="_blank" rel="noopener noreferrer"
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer"
               className="font-mono text-sm px-6 py-3 transition-all duration-300 rounded-sm"
               style={{ background: 'rgba(255,170,0,0.06)', border: '1px solid rgba(255,170,0,0.25)', color: '#ffaa00' }}
               onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 0 20px rgba(255,170,0,0.2)')}
